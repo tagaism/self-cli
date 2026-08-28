@@ -16,16 +16,23 @@ def main():
 
     parser = argparse.ArgumentParser(description="Chatbot")
     parser.add_argument("user_prompt", type=str, help="User prompt")
+    parser.add_argument("--verbose", action="store_true", help="Enabale verbose output")
     args = parser.parse_args()
-    responce = client.chat.completions.create(
-        model="openrouter/free",
-        messages=[{
+    messages = [
+        {
             "role": "user",
             "content": args.user_prompt,
-        }]
+        }
+    ]
+
+    responce = client.chat.completions.create(
+        model="openrouter/free",
+        messages=messages
     )
-    print(f"Prompt tokens: {responce.usage.prompt_tokens}")
-    print(f"Response tokens: {responce.usage.completion_tokens}")
+    if args.verbose:
+        print(f"User prompt: {args.user_prompt}")
+        print(f"Prompt tokens: {responce.usage.prompt_tokens}")
+        print(f"Response tokens: {responce.usage.completion_tokens}")
     print(f"Response: {responce.choices[0].message.content}")
 
 
